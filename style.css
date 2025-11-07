@@ -1,0 +1,265 @@
+/* ===== RESET Y BASE ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body, html {
+  height: 100%;
+  font-family: 'Arial', sans-serif;
+  background-color: #F5F0E6;
+  color: #5C473A;
+}
+
+/* ===== LAYOUT ===== */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ===== HEADER ===== */
+header {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #E7D8C9;
+  color: #5C473A;
+}
+
+header h1 {
+  font-size: 6vw; /* adaptativo */
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 2.5vw; /* adaptativo */
+  font-style: italic;
+}
+
+/* ===== NAV ===== */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  background-color: #A68C76;
+  padding: 10px;
+  flex-wrap: wrap; /* para que los botones bajen en móviles */
+}
+
+nav .tab {
+  background-color: #d0b49f;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 1rem;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+nav .tab.active {
+  background-color: #b08b72;
+  transform: scale(1.05);
+}
+
+nav .tab:hover {
+  background-color: #b08b72;
+}
+
+/* ===== MAIN ===== */
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  padding: 40px 20px;
+}
+
+/* ===== SECCIONES ===== */
+.menu-card, .pedido {
+  width: 90%; /* flexible */
+  max-width: 800px; /* no se ensancha demasiado */
+  margin-bottom: 50px;
+  padding: 25px;
+  border-radius: 10px;
+  background-color: #FFFFFF;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* ===== CATEGORY CARD ===== */
+.category-card {
+  margin-top: 20px;
+  padding: 15px 20px;
+  border-radius: 10px;
+  background-color: #f8f5f2;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.category-card h3 {
+  margin-bottom: 15px;
+  color: #5C473A;
+  font-size: 1.3rem;
+  border-bottom: 1px solid #d0b49f;
+  padding-bottom: 5px;
+}
+
+/* ===== PRODUCTOS ===== */
+.menu-card ul, .category-card ul { 
+  list-style: none; 
+}
+
+.menu-card li, .category-card li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f5f2;
+  margin-bottom: 10px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  flex-wrap: wrap; /* para móviles */
+}
+
+.product-info {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap; /* para móviles */
+}
+
+.add-btn {
+  background-color: #A68C76;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-btn:hover {
+  background-color: #CBB7A3;
+  color: #5C473A;
+}
+
+/* ---- Navegación de pestañas ---- */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+nav .tab {
+  background-color: #A68C76;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 1rem;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+nav .tab.active {
+  background-color: #CBB7A3;
+  color: #5C473A;
+  transform: scale(1.05);
+}
+
+nav .tab:hover {
+  background-color: #CBB7A3;
+  color: #5C473A;
+}
+
+/* ---- Secciones (tabs) ---- */
+.tab-content {
+  display: none;
+  animation: fade 0.4s ease-in-out;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Botón enviar igual que agregar */
+.enviar-btn {
+  width: 100%;
+  margin-top: 10px;
+  background-color: #A68C76;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 0;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.enviar-btn:hover {
+  background-color: #CBB7A3;
+  color: #5C473A;
+  transform: scale(1.03);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  background-color: #A68C76;
+  color: #FFFFFF;
+  padding: 20px;
+  font-size: 14px;
+}
+
+/* ===== MEDIA QUERIES ===== */
+/* Tablets */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .product-info {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .add-btn {
+    width: 100%;
+    margin-top: 5px;
+  }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+  main {
+    padding: 20px 10px;
+  }
+
+  header h1 {
+    font-size: 8vw;
+  }
+
+  header p {
+    font-size: 5vw;
+  }
+
+  .menu-card, .pedido {
+    width: 95%;
+    padding: 15px;
+  }
+
+  nav .tab {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+}
